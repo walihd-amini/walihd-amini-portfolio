@@ -35,6 +35,7 @@
 
       const [page, library] = await Promise.all([load(pageUrl), load(libraryUrl)]);
       page.documentElement.classList.add("show-projects");
+      page.querySelector("script[data-cf-beacon]")?.remove(); // no analytics in previews
       const grid = page.querySelector(projects ? ".project-grid" : ".featured-grid");
       grid.append(...library.querySelectorAll("[data-sample-cards] .project-card"));
       document.open();

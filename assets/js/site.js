@@ -1,8 +1,18 @@
-// Mobile menu, current-section highlight and copy buttons.
+// Mobile menu, current-section highlight, copy buttons and accurate page counts.
 (function () {
   window.addEventListener("load", function () {
     setTimeout(function () { document.documentElement.classList.add("is-loaded"); }, 500);
   });
+
+  // The analytics script counts any address change as a new page view. Section
+  // links and the skill filters only change the end of the address, so this keeps
+  // those changes from reaching it. It must run before the script starts.
+  if (window.navigation) {
+    navigation.addEventListener("navigate", function (event) {
+      const samePage = new URL(event.destination.url).pathname === location.pathname;
+      if (event.destination.sameDocument && samePage) event.stopImmediatePropagation();
+    });
+  }
 
   const menuButton = document.querySelector("[data-menu-button]");
   const nav = document.getElementById("site-nav");

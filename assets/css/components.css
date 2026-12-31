@@ -333,7 +333,6 @@ img.skill__icon { padding: 0.2rem; background: #FFFFFF; } /* logos need white in
 .request-layout { display: grid; gap: var(--space-5); }
 @media (min-width: 60rem) { .request-layout { grid-template-columns: minmax(0, 1fr) 20rem; } }
 .request-form { display: grid; gap: var(--space-4); }
-html:not(.js) .request-form:not([action]) { display: none; }
 .request-form fieldset { display: grid; gap: var(--space-3); min-width: 0; padding: 0; border: 0; }
 .request-form legend { padding: 0; margin-bottom: var(--space-2); font: 700 var(--title-sm)/1.3 var(--font-display); }
 @media (min-width: 40rem) {

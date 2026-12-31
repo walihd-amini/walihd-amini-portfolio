@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a Resume | Walihd Amini</title>
   <meta name="description" content="Request a resume from Walihd Amini, tailored to your organization’s opportunity in analytics, applied AI, technology, cybersecurity or operations.">
-  <link rel="canonical" href="https://walihd-amini.github.io/walihd-amini-portfolio/resume/">
+  <link rel="canonical" href="https://walihdamini.com/resume/">
   <meta name="theme-color" content="#0D1B2A">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Walihd Amini">
   <meta property="og:title" content="Request a Resume | Walihd Amini">
   <meta property="og:description" content="Request a resume from Walihd Amini, tailored to your organization’s opportunity in analytics, applied AI, technology, cybersecurity or operations.">
-  <meta property="og:url" content="https://walihd-amini.github.io/walihd-amini-portfolio/resume/">
-  <meta property="og:image" content="https://walihd-amini.github.io/walihd-amini-portfolio/assets/img/social-preview.jpg">
+  <meta property="og:url" content="https://walihdamini.com/resume/">
+  <meta property="og:image" content="https://walihdamini.com/assets/img/social-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Walihd Amini: data intelligence, applied AI and operational expertise">
@@ -63,11 +63,10 @@
       <div class="wrap request-layout">
         <div>
           <!-- THE REQUEST FORM
-               Live sending is OFF while this form has no action attribute: the visitor gets
-               a ready-made email to send instead. To go live, follow "Turn on the resume
-               request form" in README.md. The form address is public by design. Never put a
-               password or a private API key in this file. -->
-          <form class="request-form" method="post" data-request-form>
+               Requests go straight to Formspree, which emails them to the inbox set in the
+               Formspree account. The address below is public by design. Never put a password
+               or a private API key in this file. See "Resume request form" in README.md. -->
+          <form class="request-form" action="https://formspree.io/f/mdezjzkr" method="post" data-request-form>
             <p class="muted">Fields are required unless marked optional.</p>
             <fieldset>
               <legend>About you</legend>
@@ -166,39 +165,28 @@
             <div class="privacy-note" id="privacy">
               <h2>Privacy</h2>
               <p>I use these details only to review and answer your request. I do not sell them, share them for marketing or add you to a mailing list. To have them deleted, email me at any time.</p>
-              <p data-when="email">This page does not store or send what you type. It prepares an email for you to review and send yourself.</p>
-              <p data-when="live" hidden>Requests are delivered to my inbox by <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>, which processes and stores them for me.</p>
+              <p>When you submit this form, your entries are sent to <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>. It processes them to deliver your request to my inbox, and may store them so I can manage requests.</p>
+              <p>This website uses <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to count visits and measure page speed. Cloudflare receives the address of the page you view, the page that linked you here, loading times, and general details such as your browser, device type and country. It sets no cookies, and it does not receive what you type in this form.</p>
             </div>
 
             <div class="form-message form-message--error" data-form-error role="alert" tabindex="-1" hidden></div>
-            <button class="button" type="submit" data-submit>Continue</button>
+            <button class="button" type="submit" data-submit>Submit Resume Request</button>
+            <p class="visually-hidden" data-form-status role="status"></p>
           </form>
 
-          <div class="form-message" data-form-ready tabindex="-1" hidden>
-            <h2>Your request is ready to send</h2>
-            <p>Nothing has been sent yet. Open it in your email app, check it and press send. If no app opens, copy the request and email it to <a href="mailto:walihdamini@gmail.com">walihdamini@gmail.com</a>.</p>
-            <p class="button-row">
-              <a class="button" href="mailto:walihdamini@gmail.com" data-email-link>Open in email app</a>
-              <button class="copy-button" type="button" data-copy="" data-copy-status="copy-status">Copy request</button>
-              <button class="copy-button" type="button" data-edit>Edit request</button>
-              <span class="visually-hidden" id="copy-status" role="status"></span>
-            </p>
-          </div>
-
           <div class="form-message" data-form-success tabindex="-1" hidden>
-            <h2>Request sent</h2>
-            <p>Thank you. I will review your request and reply personally by email with the resume that fits it best.</p>
+            <h2>Request received</h2>
+            <p>Thank you for your interest. Your resume request has been received successfully. I will personally review the information provided and respond by email with the resume variant most relevant to your organization’s opportunity.</p>
             <p><a href="../">Return to the homepage</a></p>
           </div>
 
-          <noscript><p class="form-message">This form needs JavaScript. You can email your request to <a href="mailto:walihdamini@gmail.com?subject=Resume%20request">walihdamini@gmail.com</a> instead.</p></noscript>
         </div>
         <aside class="request-steps" aria-labelledby="steps-title">
           <h2 id="steps-title">How it works</h2>
           <ol>
-            <li><strong>Tell me about the opportunity.</strong> The role and qualifications help me most.</li>
-            <li><strong>I review it myself.</strong> Nothing is sent automatically.</li>
-            <li><strong>I reply by email</strong> with the resume that fits your needs.</li>
+            <li><strong>Submit your request.</strong> Tell me about the role and the qualifications that matter most.</li>
+            <li><strong>It comes straight to my inbox.</strong> You will see a confirmation on this page once it is received.</li>
+            <li><strong>I review it personally</strong> and reply by email with the resume that fits your opportunity. No resume is sent automatically.</li>
           </ol>
           <p>Prefer to write directly? Email <a href="mailto:walihdamini@gmail.com?subject=Resume%20request">walihdamini@gmail.com</a>.</p>
           <h2>Locations</h2>
@@ -216,9 +204,13 @@
         <li><a href="mailto:walihdamini@gmail.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/walihd-amini-7811a53aa/">LinkedIn</a></li>
         <li><a href="https://github.com/walihd-amini">GitHub</a></li>
+        <li><a href="#privacy">Privacy</a></li>
       </ul>
     </div>
   </footer>
   <script src="../assets/js/resume-request.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a4573ee52f348c6ad63410eb2634ffa"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
