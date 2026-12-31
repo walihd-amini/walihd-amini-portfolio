@@ -6,3 +6,7 @@ exclude:
   - projects
   - README.md
   - DEPLOYMENT.md
+  - CLAUDE.md
+  - PROJECT_STATUS.md
+  - CHANGELOG.md
+  - ROADMAP.md
