@@ -1,0 +1,8 @@
+# GitHub Pages settings.
+# "exclude" keeps a folder in the repository without publishing it.
+# To launch the projects area, delete the "projects" line and follow
+# "Turn projects on" in README.md.
+exclude:
+  - projects
+  - README.md
+  - DEPLOYMENT.md

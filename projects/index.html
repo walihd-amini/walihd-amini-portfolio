@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="show-projects">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Walihd Amini</title>
+  <meta name="description" content="Analytics, business intelligence, finance, AI, IT, cybersecurity and operations projects by Walihd Amini, labeled by status and context.">
+  <link rel="canonical" href="https://walihd-amini.github.io/walihd-amini-portfolio/projects/">
+  <!-- Delete this line when projects launch (see README). -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0D1B2A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Walihd Amini">
+  <meta property="og:title" content="Projects | Walihd Amini">
+  <meta property="og:description" content="Analytics, business intelligence, finance, AI, IT, cybersecurity and operations projects by Walihd Amini, labeled by status and context.">
+  <meta property="og:url" content="https://walihd-amini.github.io/walihd-amini-portfolio/projects/">
+  <meta property="og:image" content="https://walihd-amini.github.io/walihd-amini-portfolio/assets/img/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Walihd Amini: analytics, applied AI and technology">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/project-filter.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header: keep the same on every page (see README) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Walihd Amini</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li class="projects-link"><a href="../projects/" aria-current="page">Projects</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#expertise">Expertise</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#education">Education</a></li>
+          <li><a href="../#recognition">Recognition</a></li>
+          <li><a href="../resume/">Resume</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="header-button" type="button" data-theme-toggle>Dark mode</button>
+      <button class="header-button menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-header">
+      <div class="wrap">
+        <h1>Projects</h1>
+        <p class="lead muted">Analytics, technology, security and operations work, labeled as professional, academic or independent.</p>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="wrap" data-project-browser>
+          <div class="project-filter">
+            <fieldset>
+              <legend>Discipline</legend>
+              <div class="filter-options">
+              <button type="button" data-discipline="all" aria-pressed="true">All</button>
+              <button type="button" data-discipline="business-analytics" aria-pressed="false">Business analytics</button>
+              <button type="button" data-discipline="data-analytics" aria-pressed="false">Data analytics</button>
+              <button type="button" data-discipline="business-intelligence" aria-pressed="false">Business intelligence</button>
+              <button type="button" data-discipline="financial-analytics" aria-pressed="false">Financial analytics</button>
+              <button type="button" data-discipline="artificial-intelligence" aria-pressed="false">Artificial intelligence</button>
+              <button type="button" data-discipline="information-technology" aria-pressed="false">Information technology</button>
+              <button type="button" data-discipline="cybersecurity" aria-pressed="false">Cybersecurity</button>
+              <button type="button" data-discipline="operations-management" aria-pressed="false">Operations management</button>
+              </div>
+            </fieldset>
+            <div class="filter-row">
+              <div>
+                <label for="filter-status">Status</label>
+                <select id="filter-status" data-filter-status>
+                  <option value="all">Any status</option>
+                  <option value="completed">Completed</option>
+                  <option value="in-progress">In progress</option>
+                </select>
+              </div>
+              <div>
+                <label for="filter-context">Context</label>
+                <select id="filter-context" data-filter-context>
+                  <option value="all">Any context</option>
+                  <option value="professional">Professional</option>
+                  <option value="academic">Academic</option>
+                  <option value="independent">Independent</option>
+                </select>
+              </div>
+              <button class="copy-button" type="button" data-filter-reset hidden>Clear filters</button>
+            </div>
+          </div>
+          <p class="filter-count" data-filter-count role="status"></p>
+
+          <!-- Shown only while there are no project cards on this page. -->
+          <div class="no-projects stack">
+            <h2>Case studies are on the way</h2>
+            <p>I publish a project here once the finished work can be shown. Until then, my experience and technical background are on the homepage, and I am glad to talk through my work directly.</p>
+            <p class="button-row"><a class="button" href="../#expertise">See my expertise</a> <a class="button button--outline" href="../#contact">Contact me</a></p>
+          </div>
+
+          <!-- PROJECT CARDS
+               The filters and this group appear once a card is pasted into .project-grid.
+               Card markup: _templates/components.html. Planned work stays in _roadmap/. -->
+          <section class="project-group" aria-labelledby="case-studies-title">
+            <h2 id="case-studies-title">Case studies</h2>
+            <div class="project-grid">
+            </div>
+          </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared footer: keep the same on every page (see README) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Walihd Amini. Albuquerque, New Mexico.</p>
+      <ul role="list">
+        <li><a href="mailto:walihdamini@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/walihd-amini-7811a53aa/">LinkedIn</a></li>
+        <li><a href="https://github.com/walihd-amini">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
