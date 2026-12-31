@@ -132,4 +132,6 @@ Then make a smaller AVIF copy, which most browsers will use, and list both in a 
 sips -s format avif -s formatOptions 65 --resampleWidth 800 _originals/photo.jpg --out assets/img/photo-800.avif
 ```
 
+The Lifesaving Award photo uses JPEG only and loads with the page, so that it shows in every browser.
+
 Award photographs are only resized and compressed. Do not retouch or AI-enhance them.
