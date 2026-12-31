@@ -45,6 +45,22 @@
   --focus: light-dark(#1E3A5F, #E8C96A);
   --error: light-dark(#A3261B, #FFB4A8);
 
+  /* Expertise cards, tags and work labels. Dark mode builds depth in steps:
+     page, raised card, brighter card on hover, and tags set into the card. */
+  --card: light-dark(#FFFFFF, #1B3252);
+  --card-hover: light-dark(#FFFDF8, #223E64);
+  --card-line: light-dark(#D9D2C3, #45638A);
+  --card-title: light-dark(#14212F, #FFFFFF);
+  --card-muted: light-dark(#4A5866, #BECBD9);
+  --card-accent: light-dark(#7A5C12, #E8C96A);
+  --tag: light-dark(#F5F0E8, #0F2036);
+  --tag-line: light-dark(#E6DECB, #3A5578);
+  --tag-text: light-dark(#14212F, #DCE6F0);
+  --work-label: light-dark(#1E3A5F, #30578A);
+  --work-label-line: light-dark(#1E3A5F, #6A8FBF);
+  --pressed: light-dark(#1E3A5F, #C9A84C);
+  --pressed-text: light-dark(#FFFFFF, #0D1B2A);
+
   /* Type */
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
