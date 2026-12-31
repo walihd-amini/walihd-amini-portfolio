@@ -1,6 +1,6 @@
 # Walihd Amini: professional portfolio
 
-A static website for GitHub Pages. Plain HTML, CSS and JavaScript, with no build step, backend or paid service.
+The source of https://walihdamini.com, a static website on GitHub Pages. Plain HTML, CSS and JavaScript, with no build step, backend or paid service.
 
 ## Preview locally
 
@@ -31,7 +31,8 @@ Internal pages, not published:
 | `assets/css/base.css`, `components.css` | Layout and reusable components |
 | `assets/img/icons.svg` | Icon set for the skill cards |
 | `assets/js/` | Theme, navigation, project filter, skill search and resume request form |
-| `404.html` | Shown for any missing address. Its links start with `/walihd-amini-portfolio/`; change them if the site moves. |
+| `404.html` | Shown for any missing address. Its links start with `/`, the root of the domain. |
+| `CNAME` | Connects the site to `walihdamini.com`. Do not delete or rename it. |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `DEPLOYMENT.md` | Publishing checklist and rollback steps |
 | `_config.yml` | Tells GitHub Pages what not to publish |
@@ -102,21 +103,38 @@ The header and footer are repeated in each page. If you change one, change them 
 - **When the headline or headshot changes:** replace `assets/img/social-preview.jpg` (1200 by 630 pixels). It is the image shown when the site is shared.
 - **Each year:** update the footer year on every page.
 
-## Turn on the resume request form
+## Resume request form
 
-While the form has no `action`, live sending is off. It checks the entries, then gives the visitor an email to send. To send requests straight to your inbox with Formspree:
+The form on `resume/index.html` sends each request to Formspree, which emails it to the inbox set in the Formspree account. That inbox should be walihdamini@gmail.com. The requester's address becomes the reply-to address, so you can answer from your inbox. No resume is ever sent automatically.
 
-1. Create a Formspree account with the inbox address, verify it and add a form.
-2. In the form's settings, restrict it to `walihd-amini.github.io` and turn off reCAPTCHA. The page sends in the background, which the default reCAPTCHA page does not support. Formspree's spam filter stays on.
-3. In `resume/index.html`, add the form's address: `<form action="https://formspree.io/f/FORM_ID" class="request-form" ...>`.
-4. Send yourself a test request, and check the spam folder.
-5. Delete old requests from the Formspree dashboard regularly. They are kept until you do.
-
-The form address is public by design and gives no access to your account. Never add a password or private API key to this repository. If you use another service, update the privacy note on the page.
+- **Settings to check in Formspree:** restrict the form to `walihdamini.com`, and turn off reCAPTCHA unless you add its key to the page. Requests are sent in the background, which Formspree's default reCAPTCHA page does not support. Its spam filter stays on.
+- **After publishing:** send one request clearly labeled as a test, then check your inbox and spam folder. While the form is restricted to `walihdamini.com`, sending from a local preview shows the error message.
+- **Deleting requests:** Formspree keeps them until you delete them in its dashboard. Do this regularly, and whenever someone asks.
+- **Changing the form:** its address is the `action` in `resume/index.html`. It is public by design and gives no access to your account. Never add a password or private API key to this repository. If you use another service, update the privacy note on the page.
 
 ## Change contact details
 
 Email, LinkedIn and GitHub appear in the footer of every page, and in the homepage contact list, resume request page and structured data (the `application/ld+json` block). Search the whole project for the old value and replace each one. Keep phone numbers and home addresses off the site and out of resume PDFs.
+
+## Website analytics
+
+Visits are measured with Cloudflare Web Analytics. The snippet sits just before `</body>` on every public page, once per page, and on `projects/index.html` for when projects launch. Internal templates leave it out. The identifier in it is public by design.
+
+When you publish a project page or add any other public page, paste this just before `</body>`:
+
+```html
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a4573ee52f348c6ad63410eb2634ffa"}'></script>
+<!-- End Cloudflare Web Analytics -->
+```
+
+The privacy text is on the resume request page and linked from every footer. Update it if you change or remove the analytics.
+
+## Domain
+
+The site's address is https://walihdamini.com. It appears in `CNAME`, `sitemap.xml`, `robots.txt`, the canonical and `og:` lines at the top of each page, the homepage's structured data and the project page template. To move the site, search the whole project for `walihdamini.com` and replace each one, then change the domain in GitHub under Settings > Pages.
+
+Links between pages are relative, so they work locally and on any address. Only `404.html` uses links from the root.
 
 ## Photos
 

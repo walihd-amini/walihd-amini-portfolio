@@ -1,6 +1,5 @@
-// Resume request form: checks the entries, then either sends them (live) or
-// prepares an email for the visitor to send.
-// Live sending is on only when the form has an action address. See README.md.
+// Resume request form: checks the entries and sends them to Formspree, the address
+// in the form's action. Without JavaScript the browser sends the form itself.
 (function () {
   const form = document.querySelector("[data-request-form]");
   if (!form) return;
@@ -8,24 +7,18 @@
   const INBOX = "walihdamini@gmail.com";
   const MIN_SECONDS = 3;
   const TIMEOUT_SECONDS = 20;
-  const live = form.hasAttribute("action");
   const openedAt = Date.now();
 
   const button = form.querySelector("[data-submit]");
+  const buttonLabel = button.textContent;
+  const status = form.querySelector("[data-form-status]");
   const errorBox = form.querySelector("[data-form-error]");
-  const ready = document.querySelector("[data-form-ready]");
   const success = document.querySelector("[data-form-success]");
-  const emailLink = ready.querySelector("[data-email-link]");
-  const copyButton = ready.querySelector("[data-copy]");
   const trap = form.elements._gotcha;
   const fields = [...form.querySelectorAll(".field :is(input, select, textarea)")];
-  const buttonLabel = live ? "Send request" : "Continue";
+  let sending = false;
 
   form.noValidate = true; // the messages below replace the browser's own
-  button.textContent = buttonLabel;
-  form.querySelectorAll("[data-when]").forEach((note) => {
-    note.hidden = note.dataset.when !== (live ? "live" : "email");
-  });
 
   function webAddress(value) {
     try {
@@ -46,13 +39,17 @@
     return "";
   }
 
-  function check(field) {
-    const message = problem(field);
+  function showProblem(field, message) {
     const line = document.getElementById(field.id + "-error");
     line.textContent = message;
     line.hidden = !message;
     if (message) field.setAttribute("aria-invalid", "true");
     else field.removeAttribute("aria-invalid");
+  }
+
+  function check(field) {
+    const message = problem(field);
+    showProblem(field, message);
     return !message;
   }
 
@@ -62,16 +59,23 @@
     field.addEventListener("input", () => { if (field.hasAttribute("aria-invalid")) check(field); });
   });
 
-  function requestText() {
-    return fields
-      .filter((field) => field.value.trim())
-      .map((field) => `${field.type === "email" ? "Email" : field.name}: ${field.value.trim()}`)
-      .join("\n");
+  // Only completed fields are sent. Formspree uses "email" as the reply-to address.
+  function requestData() {
+    const data = new FormData();
+    new FormData(form).forEach((value, name) => {
+      if (value.trim()) data.append(name, value.trim());
+    });
+    return data;
   }
 
+  // A ready-written email, offered only when sending fails.
   function emailAddress() {
     const subject = `Resume request from ${form.elements.Company.value.trim()}`;
-    return `mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestText().replace(/\n/g, "\r\n"))}`;
+    const text = fields
+      .filter((field) => field.value.trim())
+      .map((field) => `${field.type === "email" ? "Email" : field.name}: ${field.value.trim()}`)
+      .join("\r\n");
+    return `mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   }
 
   function showError(message, offerEmail) {
@@ -82,36 +86,49 @@
       const line = document.createElement("p");
       const link = document.createElement("a");
       link.href = emailAddress();
-      link.textContent = "Email the request instead";
+      link.textContent = `Email the request to ${INBOX} instead`;
       line.append(link);
       errorBox.append(line);
     }
     errorBox.hidden = false;
   }
 
-  function swap(from, to) {
-    from.hidden = true;
-    to.hidden = false;
-    to.focus();
+  function setSending(on) {
+    sending = on;
+    button.disabled = on;
+    button.textContent = on ? "Submitting…" : buttonLabel;
+    status.textContent = on ? "Submitting your request" : "";
+    form.setAttribute("aria-busy", String(on));
   }
 
   async function send() {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_SECONDS * 1000);
-    button.disabled = true;
-    button.textContent = "Sending…";
+    setSending(true);
     try {
       const response = await fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
+        body: requestData(),
         headers: { Accept: "application/json" },
         signal: controller.signal,
       });
-      if (response.ok) {
+      const reply = await response.json().catch(() => null);
+      const errors = reply?.errors ?? [];
+
+      // Success is shown only when Formspree itself says the request was accepted.
+      if (response.ok && !errors.length && (reply?.ok === true || reply?.next)) {
         form.reset();
-        swap(form, success);
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
       } else if (response.status === 429) {
         showError("Too many requests are coming in right now. Wait a minute and try again. Your entries are still here.", true);
+      } else if (errors.some((error) => error.field === "email")) {
+        const email = form.elements.email;
+        showProblem(email, "This email address was not accepted. Check it and try again.");
+        showError("Your request was not sent. Check your email address and try again.", true);
+        setSending(false);
+        email.focus();
       } else {
         showError("Your request was not sent. Your entries are still here, so you can try again.", true);
       }
@@ -119,14 +136,13 @@
       showError("I could not confirm that your request was sent. Check your connection and try again. Your entries are still here.", true);
     } finally {
       clearTimeout(timer);
-      button.disabled = false;
-      button.textContent = buttonLabel;
+      setSending(false);
     }
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (button.disabled) return;
+    if (sending) return;
     errorBox.hidden = true;
 
     const invalid = fields.filter((field) => !check(field));
@@ -146,18 +162,6 @@
 
     const posting = form.elements["Job posting URL"];
     if (posting.value.trim()) posting.value = webAddress(posting.value.trim());
-
-    if (live) {
-      send();
-    } else {
-      emailLink.href = emailAddress();
-      copyButton.dataset.copy = requestText();
-      swap(form, ready);
-    }
-  });
-
-  ready.querySelector("[data-edit]").addEventListener("click", () => {
-    swap(ready, form);
-    fields[0].focus();
+    send();
   });
 })();
