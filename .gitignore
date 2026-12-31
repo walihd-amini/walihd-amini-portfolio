@@ -1,0 +1,10 @@
+.DS_Store
+
+# Kept on this Mac only: this repository is public
+_private/
+_originals/
+_roadmap/
+# Resumes are sent on request, never published
+*[Rr][Ee][Ss][Uu][Mm][Ee]*.pdf
+*[Rr][Ee][Ss][Uu][Mm][Ee]*.doc
+*[Rr][Ee][Ss][Uu][Mm][Ee]*.docx

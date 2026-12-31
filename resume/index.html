@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Resume | Walihd Amini</title>
+  <meta name="description" content="Request a resume from Walihd Amini, tailored to your organization’s opportunity in analytics, applied AI, technology, cybersecurity or operations.">
+  <link rel="canonical" href="https://walihd-amini.github.io/walihd-amini-portfolio/resume/">
+  <meta name="theme-color" content="#0D1B2A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Walihd Amini">
+  <meta property="og:title" content="Request a Resume | Walihd Amini">
+  <meta property="og:description" content="Request a resume from Walihd Amini, tailored to your organization’s opportunity in analytics, applied AI, technology, cybersecurity or operations.">
+  <meta property="og:url" content="https://walihd-amini.github.io/walihd-amini-portfolio/resume/">
+  <meta property="og:image" content="https://walihd-amini.github.io/walihd-amini-portfolio/assets/img/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Walihd Amini: analytics, applied AI and technology">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header: keep the same on every page (see README) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Walihd Amini</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li class="projects-link"><a href="../projects/">Projects</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#expertise">Expertise</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#education">Education</a></li>
+          <li><a href="../#recognition">Recognition</a></li>
+          <li><a href="../resume/" aria-current="page">Resume</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="header-button" type="button" data-theme-toggle>Dark mode</button>
+      <button class="header-button menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-header">
+      <div class="wrap">
+        <h1>Resume Request Center</h1>
+        <p class="lead muted">I provide my resume on request, tailored to your organization’s opportunity and requirements.</p>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="wrap request-layout">
+        <div>
+          <!-- THE REQUEST FORM
+               Live sending is OFF while this form has no action attribute: the visitor gets
+               a ready-made email to send instead. To go live, follow "Turn on the resume
+               request form" in README.md. The form address is public by design. Never put a
+               password or a private API key in this file. -->
+          <form class="request-form" method="post" data-request-form>
+            <p class="muted">Fields are required unless marked optional.</p>
+            <fieldset>
+              <legend>About you</legend>
+              <div class="field">
+                <label for="first-name">First name</label>
+                <input id="first-name" name="First name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="first-name-error" data-error="Enter your first name.">
+                <p class="field__error" id="first-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="Last name" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="last-name-error" data-error="Enter your last name.">
+                <p class="field__error" id="last-name-error" hidden></p>
+              </div>
+              <div class="field field--wide">
+                <label for="email">Professional email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error" data-error="Enter your email address." inputmode="email" spellcheck="false">
+                <p class="field__error" id="email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="company">Company or organization</label>
+                <input id="company" name="Company" type="text" autocomplete="organization" maxlength="120" required aria-describedby="company-error" data-error="Enter your company or organization.">
+                <p class="field__error" id="company-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="job-title">Your job title <span>(optional)</span></label>
+                <input id="job-title" name="Requester job title" type="text" autocomplete="organization-title" maxlength="120" aria-describedby="job-title-error">
+                <p class="field__error" id="job-title-error" hidden></p>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>About the opportunity</legend>
+              <div class="field">
+                <label for="industry">Industry</label>
+                <select id="industry" name="Industry" required aria-describedby="industry-error" data-error="Choose your industry.">
+                  <option value="">Choose one</option>
+                  <option>Technology and software</option>
+                  <option>Financial services and insurance</option>
+                  <option>Healthcare</option>
+                  <option>Education and research</option>
+                  <option>Government and public sector</option>
+                  <option>Public safety and emergency services</option>
+                  <option>Telecommunications</option>
+                  <option>Retail and wholesale</option>
+                  <option>Arts, luxury goods and hospitality</option>
+                  <option>Consulting and professional services</option>
+                  <option>Staffing and recruiting</option>
+                  <option>Manufacturing and logistics</option>
+                  <option>Energy and utilities</option>
+                  <option>Nonprofit</option>
+                  <option>Other</option>
+                </select>
+                <p class="field__error" id="industry-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="interest">Area of professional interest</label>
+                <select id="interest" name="Area of professional interest" required aria-describedby="interest-error" data-error="Choose an area of interest.">
+                  <option value="">Choose one</option>
+                  <option>Business analytics</option>
+                  <option>Data analytics</option>
+                  <option>Business intelligence</option>
+                  <option>Financial analytics</option>
+                  <option>Artificial intelligence</option>
+                  <option>Information technology</option>
+                  <option>Cybersecurity</option>
+                  <option>Operations management</option>
+                  <option>Public safety</option>
+                  <option>More than one area</option>
+                </select>
+                <p class="field__error" id="interest-error" hidden></p>
+              </div>
+              <div class="field field--wide">
+                <label for="position">Position or opportunity <span>(optional)</span></label>
+                <input id="position" name="Position" type="text" maxlength="120" aria-describedby="position-error">
+                <p class="field__error" id="position-error" hidden></p>
+              </div>
+              <div class="field field--wide">
+                <label for="posting">Job posting link <span>(optional)</span></label>
+                <input id="posting" name="Job posting URL" type="url" maxlength="500" aria-describedby="posting-error" inputmode="url" spellcheck="false">
+                <p class="field__error" id="posting-error" hidden></p>
+              </div>
+              <div class="field field--wide">
+                <label for="details">Additional information or qualifications of interest <span>(optional)</span></label>
+                <p class="field__hint" id="details-hint">Up to 1,000 characters. Please leave out confidential information.</p>
+                <textarea id="details" name="Additional information" rows="5" maxlength="1000" aria-describedby="details-hint details-error"></textarea>
+                <p class="field__error" id="details-error" hidden></p>
+              </div>
+            </fieldset>
+
+            <!-- Spam trap: people never see this field, so anything typed here came from a bot. -->
+            <div class="field-trap" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="_subject" value="Resume request from the portfolio website">
+
+            <div class="privacy-note" id="privacy">
+              <h2>Privacy</h2>
+              <p>I use these details only to review and answer your request. I do not sell them, share them for marketing or add you to a mailing list. To have them deleted, email me at any time.</p>
+              <p data-when="email">This page does not store or send what you type. It prepares an email for you to review and send yourself.</p>
+              <p data-when="live" hidden>Requests are delivered to my inbox by <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>, which processes and stores them for me.</p>
+            </div>
+
+            <div class="form-message form-message--error" data-form-error role="alert" tabindex="-1" hidden></div>
+            <button class="button" type="submit" data-submit>Continue</button>
+          </form>
+
+          <div class="form-message" data-form-ready tabindex="-1" hidden>
+            <h2>Your request is ready to send</h2>
+            <p>Nothing has been sent yet. Open it in your email app, check it and press send. If no app opens, copy the request and email it to <a href="mailto:walihdamini@gmail.com">walihdamini@gmail.com</a>.</p>
+            <p class="button-row">
+              <a class="button" href="mailto:walihdamini@gmail.com" data-email-link>Open in email app</a>
+              <button class="copy-button" type="button" data-copy="" data-copy-status="copy-status">Copy request</button>
+              <button class="copy-button" type="button" data-edit>Edit request</button>
+              <span class="visually-hidden" id="copy-status" role="status"></span>
+            </p>
+          </div>
+
+          <div class="form-message" data-form-success tabindex="-1" hidden>
+            <h2>Request sent</h2>
+            <p>Thank you. I will review your request and reply personally by email with the resume that fits it best.</p>
+            <p><a href="../">Return to the homepage</a></p>
+          </div>
+
+          <noscript><p class="form-message">This form needs JavaScript. You can email your request to <a href="mailto:walihdamini@gmail.com?subject=Resume%20request">walihdamini@gmail.com</a> instead.</p></noscript>
+        </div>
+        <aside class="request-steps" aria-labelledby="steps-title">
+          <h2 id="steps-title">How it works</h2>
+          <ol>
+            <li><strong>Tell me about the opportunity.</strong> The role and qualifications help me most.</li>
+            <li><strong>I review it myself.</strong> Nothing is sent automatically.</li>
+            <li><strong>I reply by email</strong> with the resume that fits your needs.</li>
+          </ol>
+          <p>Prefer to write directly? Email <a href="mailto:walihdamini@gmail.com?subject=Resume%20request">walihdamini@gmail.com</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared footer: keep the same on every page (see README) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Walihd Amini. Albuquerque, New Mexico.</p>
+      <ul role="list">
+        <li><a href="mailto:walihdamini@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/walihd-amini-7811a53aa/">LinkedIn</a></li>
+        <li><a href="https://github.com/walihd-amini">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../assets/js/resume-request.js" defer></script>
+</body>
+</html>

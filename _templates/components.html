@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" class="show-projects">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component library</title>
+  <meta name="description" content="Reusable components for this site. Not published.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/project-filter.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header: keep the same on every page (see README) -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Walihd Amini</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li class="projects-link"><a href="../projects/" aria-current="true">Projects</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#expertise">Expertise</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#education">Education</a></li>
+          <li><a href="../#recognition">Recognition</a></li>
+          <li><a href="../resume/">Resume</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="header-button" type="button" data-theme-toggle>Dark mode</button>
+      <button class="header-button menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-header">
+      <div class="wrap">
+        <h1>Component library</h1>
+        <p class="lead muted">Copy a block, paste it into a page, and replace the sample text. GitHub Pages does not publish this folder. See the cards in place: <a href="preview.html?page=home">homepage preview</a> and <a href="preview.html?page=projects">projects preview</a>.</p>
+      </div>
+    </header>
+    <div class="section">
+      <div class="wrap" data-project-browser>
+          <div class="project-filter">
+            <fieldset>
+              <legend>Discipline</legend>
+              <div class="filter-options">
+              <button type="button" data-discipline="all" aria-pressed="true">All</button>
+              <button type="button" data-discipline="business-analytics" aria-pressed="false">Business analytics</button>
+              <button type="button" data-discipline="data-analytics" aria-pressed="false">Data analytics</button>
+              <button type="button" data-discipline="business-intelligence" aria-pressed="false">Business intelligence</button>
+              <button type="button" data-discipline="financial-analytics" aria-pressed="false">Financial analytics</button>
+              <button type="button" data-discipline="artificial-intelligence" aria-pressed="false">Artificial intelligence</button>
+              <button type="button" data-discipline="information-technology" aria-pressed="false">Information technology</button>
+              <button type="button" data-discipline="cybersecurity" aria-pressed="false">Cybersecurity</button>
+              <button type="button" data-discipline="operations-management" aria-pressed="false">Operations management</button>
+              </div>
+            </fieldset>
+            <div class="filter-row">
+              <div>
+                <label for="filter-status">Status</label>
+                <select id="filter-status" data-filter-status>
+                  <option value="all">Any status</option>
+                  <option value="completed">Completed</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="planned">Planned</option>
+                </select>
+              </div>
+              <div>
+                <label for="filter-context">Context</label>
+                <select id="filter-context" data-filter-context>
+                  <option value="all">Any context</option>
+                  <option value="professional">Professional</option>
+                  <option value="academic">Academic</option>
+                  <option value="independent">Independent</option>
+                </select>
+              </div>
+              <button class="copy-button" type="button" data-filter-reset hidden>Clear filters</button>
+            </div>
+          </div>
+          <p class="filter-count" data-filter-count role="status"></p>
+
+          <section class="project-group">
+            <h2>Project cards</h2>
+            <p>The same card works on the homepage and the projects page. On the homepage, screenshot and link paths start with projects/PROJECT-NAME/.</p>
+            <div class="project-grid" data-sample-cards>
+            <article class="project-card" data-disciplines="business-analytics operations-management" data-status="completed" data-context="professional">
+              <img class="project-card__image" src="placeholder.svg" width="1600" height="1000" loading="lazy" alt="[What the screenshot shows]">
+              <div class="project-card__body">
+                <p class="labels"><span class="label label--completed">Completed</span> <span class="label">Professional</span></p>
+                <h3>[Sample] Project with a dashboard</h3>
+                <p>[One or two sentences: the question, and what the work produced.]</p>
+                <ul class="tool-list" role="list" aria-label="Tools"><li>[Tool]</li><li>[Tool]</li><li>[Tool]</li></ul>
+                <p class="project-card__topics">Business analytics, operations management</p>
+                <p class="project-card__links"><a href="project-page/">Read the case study<span class="visually-hidden">: [Sample] Project with a dashboard</span></a> <a href="project-page/#dashboard">Live demo</a></p>
+              </div>
+            </article>
+            <article class="project-card" data-disciplines="artificial-intelligence data-analytics" data-status="completed" data-context="academic">
+              <img class="project-card__image" src="placeholder.svg" width="1600" height="1000" loading="lazy" alt="[What the screenshot shows]">
+              <div class="project-card__body">
+                <p class="labels"><span class="label label--completed">Completed</span> <span class="label">Academic</span></p>
+                <h3>[Sample] Academic project</h3>
+                <p>[One or two sentences: the question, and what the work produced.]</p>
+                <ul class="tool-list" role="list" aria-label="Tools"><li>[Tool]</li><li>[Tool]</li></ul>
+                <p class="project-card__topics">Artificial intelligence, data analytics</p>
+                <p class="project-card__links"><a href="project-page/">Read the case study<span class="visually-hidden">: [Sample] Academic project</span></a> <a href="https://github.com/walihd-amini">GitHub</a></p>
+              </div>
+            </article>
+            <article class="project-card" data-disciplines="cybersecurity" data-status="in-progress" data-context="independent">
+              <img class="project-card__image" src="placeholder.svg" width="1600" height="1000" loading="lazy" alt="[What the screenshot shows]">
+              <div class="project-card__body">
+                <p class="labels"><span class="label label--in-progress">In progress</span> <span class="label">Independent</span></p>
+                <h3>[Sample] Independent project</h3>
+                <p>[One or two sentences: the question, and what exists so far.]</p>
+                <ul class="tool-list" role="list" aria-label="Tools"><li>[Tool]</li><li>[Tool]</li></ul>
+                <p class="project-card__topics">Cybersecurity</p>
+                <p class="project-card__links"><a href="project-page/">Read the case study<span class="visually-hidden">: [Sample] Independent project</span></a> <a href="https://github.com/walihd-amini">GitHub</a></p>
+              </div>
+            </article>
+            </div>
+          </section>
+          <section class="project-group">
+            <h2>Planned card</h2>
+            <p>For _roadmap/ only.</p>
+            <div class="project-grid">
+            <article class="project-card" data-disciplines="information-technology" data-status="planned" data-context="independent">
+              <div class="project-card__body">
+                <p class="labels"><span class="label label--planned">Planned</span> <span class="label">Independent</span></p>
+                <h3>[Sample] Planned project</h3>
+                <p>[One sentence on what it will explore.]</p>
+                <p class="project-card__topics">Information technology</p>
+              </div>
+            </article>
+            </div>
+          </section>
+      </div>
+    </div>
+    <section class="section section--alt">
+      <div class="wrap stack">
+        <h2>Skill cards</h2>
+        <p>For <code>expertise/index.html</code>. Use one evidence label each: professional, academic, independent or learning. Then add the skill’s name to the matching homepage panel.</p>
+        <div class="skill-cards">
+          <details class="skill-card" data-disciplines="data-analytics business-intelligence" open>
+            <summary>
+              <svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#chart"/></svg>
+              <span class="skill-card__title"><strong>[Skill]</strong> <span>[Where it was used]</span></span>
+              <span class="label label--professional">Professional</span>
+            </summary>
+            <div class="skill-card__body">
+              <ul>
+                <li>[What you did with it]</li>
+              </ul>
+              <p class="skill-card__links">Used at <a href="../career/#coreethicai">[Employer]</a></p>
+            </div>
+          </details>
+          <details class="skill-card" data-disciplines="data-analytics business-intelligence" open>
+            <summary>
+              <svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#chart"/></svg>
+              <span class="skill-card__title"><strong>[Skill with a project]</strong> <span>[Where it was used]</span></span>
+              <span class="label label--independent">Independent</span>
+            </summary>
+            <div class="skill-card__body">
+              <ul>
+                <li>[What you did with it]</li>
+              </ul>
+              <p class="skill-card__links"><a href="project-page/">[Project] case study</a></p>
+            </div>
+          </details>
+          <details class="skill-card" data-disciplines="data-analytics business-intelligence" open>
+            <summary>
+              <img class="skill__icon" src="../assets/img/favicon.svg" alt="" width="28" height="28">
+              <span class="skill-card__title"><strong>[Skill with a logo]</strong> <span>[Where it was used]</span></span>
+              <span class="label label--academic">Academic</span>
+            </summary>
+            <div class="skill-card__body">
+              <ul>
+                <li>[What you did with it]</li>
+              </ul>
+              <p>[Use a logo only where its owner permits it.]</p>
+            </div>
+          </details>
+          <details class="skill-card" data-disciplines="data-analytics business-intelligence" open>
+            <summary>
+              <svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#chart"/></svg>
+              <span class="skill-card__title"><strong>[Skill in progress]</strong> <span>[Where it was used]</span></span>
+              <span class="label label--learning">Learning</span>
+            </summary>
+            <div class="skill-card__body">
+              <ul>
+                <li>[What you did with it]</li>
+              </ul>
+              <p>[Course or program, and when it started.]</p>
+            </div>
+          </details>
+        </div>
+        <h3>Icons</h3>
+        <ul class="labels" role="list">
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#table"/></svg> table</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#code"/></svg> code</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#chart"/></svg> chart</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#database"/></svg> database</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#shield"/></svg> shield</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#lock"/></svg> lock</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#finance"/></svg> finance</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#globe"/></svg> globe</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#process"/></svg> process</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#people"/></svg> people</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#document"/></svg> document</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#monitor"/></svg> monitor</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#ai"/></svg> ai</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#phone"/></svg> phone</li>
+          <li><svg class="skill__icon" aria-hidden="true"><use href="../assets/img/icons.svg#link"/></svg> link</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <h2>Experience cards</h2>
+        <p>For the homepage, one card per employer inside a discipline. A discipline with one card uses the full width.</p>
+        <div class="disciplines">
+          <section class="discipline">
+            <h3>[Discipline]</h3>
+            <div class="work-grid">
+              <article class="work-card">
+                <header>
+                  <h4>[Company]</h4>
+                  <p class="work-card__role">[Confirmed title or functional description]</p>
+                  <span class="label label--professional">Current</span>
+                </header>
+                <div class="work-card__body">
+                  <p>[One-sentence description.]</p>
+                  <ul>
+                    <li>[Core responsibility]</li>
+                    <li>[Core responsibility]</li>
+                  </ul>
+                  <ul class="tool-list" role="list" aria-label="Competencies"><li>[Competency]</li><li>[Competency]</li></ul>
+                  <p class="work-card__links"><a href="../career/">Dates and details</a></p>
+                </div>
+              </article>
+              <article class="work-card">
+                <header>
+                  <h4>[Company]</h4>
+                  <p class="work-card__role">[Confirmed title or functional description]</p>
+                  <span class="label label--professional">Current</span>
+                </header>
+                <div class="work-card__body">
+                  <p>[One-sentence description.]</p>
+                  <ul>
+                    <li>[Core responsibility]</li>
+                    <li>[Core responsibility]</li>
+                  </ul>
+                  <ul class="tool-list" role="list" aria-label="Competencies"><li>[Competency]</li><li>[Competency]</li></ul>
+                  <p class="work-card__links"><a href="../career/">Dates and details</a></p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <h2>Experience timeline</h2>
+        <ol class="timeline" role="list">
+            <li class="is-current">
+              <div class="role__when">
+                <p class="dates">[Start] to present</p>
+                <span class="label label--professional">Current</span>
+              </div>
+              <div>
+                <h3>[Employer with a promotion]</h3>
+                <p class="org">[Location]</p>
+                <div class="position">
+                  <h4>[Senior title]</h4>
+                  <p class="dates">[Start] to present</p>
+                  <ul><li>[Accomplishment you can support]</li></ul>
+                </div>
+                <div class="position">
+                  <h4>[Earlier title]</h4>
+                  <p class="dates">[Start] to [end]</p>
+                  <ul><li>[Accomplishment you can support]</li></ul>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="role__when">
+                <p class="dates">[Start] to [end]</p>
+                <span class="label">Concurrent</span>
+              </div>
+              <div>
+                <h3>[Title of an overlapping job]</h3>
+                <p class="org">[Employer, location]</p>
+                <p class="role__summary">[One-sentence summary.]</p>
+                <div class="role__detail">
+                  <section>
+                    <h4>Responsibilities</h4>
+                    <ul>
+                      <li>[Responsibility]</li>
+                      <li>[Responsibility]</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Systems and technology</h4>
+                    <ul>
+                      <li>[Tool, and what you did with it]</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>Accomplishments</h4>
+                    <ul>
+                      <li>[Result you can support]</li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="role__when">
+                <p class="dates">[Start] to [end]</p>
+              </div>
+              <div>
+                <h3>[Short entry]</h3>
+                <p class="org">[Employer, location]</p>
+                <p class="role__summary">[One-sentence summary.]</p>
+              </div>
+            </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <h2>Education</h2>
+        <div class="degree-grid">
+          <article class="degree">
+            <header class="degree__school">
+              <p><strong>[University]</strong> <span>[School]</span></p>
+              <span class="label label--learning">Admitted</span>
+            </header>
+            <div class="degree__body">
+              <h3>[Degree]</h3>
+              <dl>
+                <div><dt>Concentration</dt><dd>[Concentration]</dd></div>
+                <div><dt>Starts</dt><dd>[Month Year]</dd></div>
+                <div><dt>Expected graduation</dt><dd>[Month Year]</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="degree">
+            <header class="degree__school">
+              <p><strong>[University]</strong> <span>[School]</span></p>
+              <span class="label label--completed">Completed</span>
+            </header>
+            <div class="degree__body">
+              <h3>[Degree]</h3>
+              <dl>
+                <div><dt>Concentration</dt><dd>[Concentration]</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <h2>Awards</h2>
+        <p>Lead with an original photo or one confirmed figure. Say exactly what the figure measures. The document list is optional.</p>
+        <div class="award-list">
+          <article class="award">
+            <div class="award__media"><img src="placeholder.svg" width="1600" height="1000" loading="lazy" alt="[Describe the photo]"></div>
+            <div class="award__body">
+              <h3>[Award with a photo]</h3>
+              <p class="award__issuer">[Issuer]</p>
+              <p class="muted">[Date]</p>
+              <ul class="download-list" role="list">
+                <li><a href="#">[Supporting document]</a> <span>[PDF, 300 KB]</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="award">
+            <p class="award__figure"><strong>[Figure]</strong> <span>[what it measures, and within which group]</span></p>
+            <div class="award__body">
+              <h3>[Award with a figure]</h3>
+              <p class="award__issuer">[Issuer]</p>
+              <p class="muted">[Date]</p>
+              <p>[Confirmed description]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <h2>Certifications, training and documents</h2>
+        <p>For the hidden certifications section in <code>index.html</code>. It appears when the first item is added.</p>
+        <div>
+          <details class="credential-group" open>
+            <summary><h3>Certifications or professional training</h3></summary>
+            <div class="credential-group__body">
+              <ul class="credential-list" role="list">
+                <li>[Name only]</li>
+                <li>[Name] <span>[Issuer, date]</span></li>
+                <li>
+                  <details class="credential" open>
+                    <summary>[Name with details]</summary>
+                    <dl>
+                      <dt>Issuer</dt><dd>[Organization]</dd>
+                      <dt>Earned</dt><dd>[Month Year]</dd>
+                      <dt>Expires</dt><dd>[Month Year]</dd>
+                      <dt>Document</dt><dd><a href="#">[Certificate, PDF]</a></dd>
+                    </dl>
+                  </details>
+                </li>
+              </ul>
+            </div>
+          </details>
+          <details class="credential-group" open>
+            <summary><h3>Supporting documents</h3></summary>
+            <div class="credential-group__body">
+              <ul class="download-list" role="list">
+                <li><a href="#">[Document name]</a> <span>[PDF, 300 KB]</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap stack">
+        <h2>Form fields and messages</h2>
+        <p>From <code>resume/index.html</code>. Every field needs a visible label and an error line whose id matches <code>aria-describedby</code>.</p>
+        <div class="request-form">
+          <fieldset>
+            <legend>[Group]</legend>
+            <div class="field">
+              <label for="sample-text">[Label]</label>
+              <input id="sample-text" type="text" aria-describedby="sample-text-error">
+              <p class="field__error" id="sample-text-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="sample-error">[Field with an error]</label>
+              <input id="sample-error" type="text" aria-invalid="true" aria-describedby="sample-error-error">
+              <p class="field__error" id="sample-error-error">[What to fix]</p>
+            </div>
+            <div class="field field--wide">
+              <label for="sample-long">[Long answer] <span>(optional)</span></label>
+              <textarea id="sample-long" rows="3"></textarea>
+            </div>
+          </fieldset>
+        </div>
+        <div class="form-message"><p>[Success message]</p></div>
+        <div class="form-message form-message--error"><p>[Error message and another way to get in touch]</p></div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap">
+        <div>
+          <h2>Contact details</h2>
+          <p>The live copy is on the homepage. Copy buttons share one status message.</p>
+        </div>
+        <div>
+          <dl class="contact-list">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:walihdamini@gmail.com">walihdamini@gmail.com</a>
+                <button class="copy-button" type="button" data-copy="walihdamini@gmail.com" data-copy-status="copy-status" aria-label="Copy email: walihdamini@gmail.com">Copy email</button>
+              </dd>
+              <dd class="contact-list__note">Best for job opportunities, resume requests and general inquiries</dd>
+            </div>
+            <div>
+              <dt>Alternative email</dt>
+              <dd>
+                <a href="mailto:walihd.amini@coreethicai.com">walihd.amini@coreethicai.com</a>
+                <button class="copy-button" type="button" data-copy="walihd.amini@coreethicai.com" data-copy-status="copy-status" aria-label="Copy email: walihd.amini@coreethicai.com">Copy email</button>
+                <span class="visually-hidden" id="copy-status" role="status"></span>
+              </dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/walihd-amini-7811a53aa/">linkedin.com/in/walihd-amini-7811a53aa</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/walihd-amini">github.com/walihd-amini</a></dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Albuquerque, New Mexico</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep the same on every page (see README) -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Walihd Amini. Albuquerque, New Mexico.</p>
+      <ul role="list">
+        <li><a href="mailto:walihdamini@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/walihd-amini-7811a53aa/">LinkedIn</a></li>
+        <li><a href="https://github.com/walihd-amini">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

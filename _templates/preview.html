@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Preview with sample cards</title>
+</head>
+<body>
+  <p>Loading preview…</p>
+  <script>
+    // Shows the real homepage or projects page with the sample cards from
+    // components.html dropped in. Not published.
+    //   preview.html?page=home   preview.html?page=projects
+    (async function () {
+      const projects = new URLSearchParams(location.search).get("page") === "projects";
+      const pageUrl = new URL(projects ? "../projects/" : "../", location.href);
+      const libraryUrl = new URL("components.html", location.href);
+
+      async function load(url) {
+        const response = await fetch(url, { cache: "no-store" });
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+        doc.querySelectorAll("[href], [src], [srcset]").forEach(function (el) {
+          const href = el.getAttribute("href");
+          if (href && !href.startsWith("#")) el.setAttribute("href", new URL(href, url));
+          if (el.hasAttribute("src")) el.setAttribute("src", new URL(el.getAttribute("src"), url));
+          if (el.hasAttribute("srcset")) {
+            el.setAttribute("srcset", el.getAttribute("srcset").split(",").map(function (part) {
+              const [src, size] = part.trim().split(/\s+/);
+              return new URL(src, url) + " " + size;
+            }).join(", "));
+          }
+        });
+        return doc;
+      }
+
+      const [page, library] = await Promise.all([load(pageUrl), load(libraryUrl)]);
+      page.documentElement.classList.add("show-projects");
+      const grid = page.querySelector(projects ? ".project-grid" : ".featured-grid");
+      grid.append(...library.querySelectorAll("[data-sample-cards] .project-card"));
+      document.open();
+      document.write("<!DOCTYPE html>" + page.documentElement.outerHTML);
+      document.close();
+    })();
+  </script>
+</body>
+</html>

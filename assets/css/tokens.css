@@ -1,0 +1,74 @@
+/* Design tokens: every colour, font, size and space used by the site.
+   light-dark(a, b) picks a in light mode and b in dark mode. */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair-display-variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/lato-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato";
+  src: url("../fonts/lato-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand constants, the same in both themes */
+  --navy: #0D1B2A;
+  --navy-mid: #162840;
+  --navy-light: #1E3A5F;
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --cream: #F5F0E8;
+  --on-navy: #E8EDF2;
+  --on-navy-muted: #A9B6C4;
+
+  /* Theme colours */
+  --bg: light-dark(#FFFFFF, #0D1B2A);
+  --bg-alt: light-dark(#F5F0E8, #12233A);
+  --surface: light-dark(#FFFFFF, #162840);
+  --text: light-dark(#14212F, #E8EDF2);
+  --text-muted: light-dark(#4A5866, #A9B6C4);
+  --accent-text: light-dark(#7A5C12, #E0BF63);
+  --line: light-dark(#D9D2C3, #2C4260);
+  --control-line: light-dark(#7B8794, #7C8EA3);
+  --focus: light-dark(#1E3A5F, #E8C96A);
+  --error: light-dark(#A3261B, #FFB4A8);
+
+  /* Type */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --title-sm: 1.375rem;
+  --title-md: clamp(1.75rem, 1.45rem + 1.3vw, 2.375rem);
+  --title-lg: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+  --title-xl: clamp(2.375rem, 1.6rem + 3vw, 3.875rem);
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --section: clamp(2.75rem, 2.25rem + 2.2vw, 4.25rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page: 73rem;
+  --measure: 40rem;
+  --radius: 4px;
+  --header-height: 4.25rem;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
