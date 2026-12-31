@@ -52,7 +52,7 @@ Site: https://walihdamini.com/
 - [ ] `http://walihdamini.com`, `https://www.walihdamini.com` and the old `github.io` address all lead to https://walihdamini.com.
 - [ ] All four pages open: home, `expertise/`, `career/`, `resume/`.
 - [ ] A made-up address, such as `/career/test`, shows the "Page not found" page with its colors and working links.
-- [ ] `projects/`, `_templates/components.html`, `README.md` and `DEPLOYMENT.md` also show "Page not found". This confirms that `_config.yml` works.
+- [ ] `projects/`, `_templates/components.html`, `README.md`, `DEPLOYMENT.md`, `CLAUDE.md`, `PROJECT_STATUS.md`, `CHANGELOG.md` and `ROADMAP.md` also show "Page not found". This confirms that `_config.yml` works.
 - [ ] Photos, theme button, phone menu, copy buttons and skill filters work on a real phone.
 - [ ] One resume request, clearly labeled as a test, arrives in the inbox, and replying to it goes to the address entered in the form.
 - [ ] Visits appear in the Cloudflare Web Analytics dashboard. They can take a few minutes, and ad blockers hide some.

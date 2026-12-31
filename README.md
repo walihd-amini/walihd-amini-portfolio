@@ -35,6 +35,8 @@ Internal pages, not published:
 | `CNAME` | Connects the site to `walihdamini.com`. Do not delete or rename it. |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `DEPLOYMENT.md` | Publishing checklist and rollback steps |
+| `CLAUDE.md` | Rules and context for Claude Code sessions |
+| `PROJECT_STATUS.md`, `CHANGELOG.md`, `ROADMAP.md` | Where the project stands, its history and future plans |
 | `_config.yml` | Tells GitHub Pages what not to publish |
 | `_templates/` | Copy-and-paste components and the project page template |
 | `_roadmap/` | Planned projects. Git ignores this folder, so it stays on this Mac. |
